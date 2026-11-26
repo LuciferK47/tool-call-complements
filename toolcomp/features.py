@@ -37,6 +37,9 @@ def surface_features(tree: TreeData, instances: Sequence[Instance]) -> np.ndarra
         right = np.array([i.rights[lv] for i in instances], dtype=np.float64)
         left = (np.array([i.first for i in instances], dtype=np.float64) if lv == 0
                 else tree.v_in[:, k].astype(np.float64))
+        # Known limitation, kept so stored Iteration-2 results reproduce: -1 marks a missing input but is also a real result (7 - 8), so this
+        # flag also fires on real inputs (16-22 of 6,000 non-root nodes per tree in the five runs with stored replies). tree.v_in_ok would be
+        # the correct column. The horizon study does not use this function (see horizon.surface_nobin and scaling.deep_surface).
         v_ok = (np.ones(N, dtype=np.float64) if lv == 0
                 else (tree.v_in[:, k] != -1).astype(np.float64))
         dl, dr = _digits(left), _digits(right)
